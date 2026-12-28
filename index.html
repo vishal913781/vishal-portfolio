@@ -174,13 +174,49 @@
       font-size: 1.15rem;
       color: var(--text-muted);
       max-width: 680px;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .hero-actions {
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-bar {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .social-link:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
     }
 
     .btn {
@@ -451,7 +487,34 @@
       50% { opacity: 1; transform: translateY(-3px); }
     }
 
-    /* 2. Face Recognition Laser Scanner */
+    /* 2. AI Job Application Automation Bot */
+    .auto-scan-line {
+      animation: autoScan 4.5s ease-in-out infinite;
+    }
+    @keyframes autoScan {
+      0%, 10% { transform: translateY(0px); opacity: 0.9; }
+      35% { transform: translateY(62px); opacity: 1; }
+      45%, 100% { transform: translateY(62px); opacity: 0; }
+    }
+    .score-pop {
+      animation: scorePop 4.5s ease-in-out infinite;
+      transform-origin: 245px 62px;
+    }
+    @keyframes scorePop {
+      0%, 30% { opacity: 0; transform: scale(0.75); }
+      42%, 85% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.75); }
+    }
+    .csv-log-row {
+      animation: logSlide 4.5s ease-in-out infinite;
+    }
+    @keyframes logSlide {
+      0%, 50% { opacity: 0; transform: translateX(-10px); }
+      62%, 88% { opacity: 1; transform: translateX(0px); }
+      100% { opacity: 0; transform: translateX(0px); }
+    }
+
+    /* 3. Face Recognition Laser Scanner */
     .scan-beam {
       animation: laserScan 3.2s ease-in-out infinite;
     }
@@ -479,7 +542,7 @@
       100% { opacity: 0; }
     }
 
-    /* 3. Job Portal Resume Card Sliding to HIRED */
+    /* 4. Job Portal Resume Card Sliding to HIRED */
     .resume-slide {
       animation: resumeMove 4s ease-in-out infinite;
     }
@@ -508,7 +571,7 @@
       90%, 100% { opacity: 0; transform: scale(0.4); }
     }
 
-    /* 4. IoT Smart Parking Car Driving In & Slot Flipping */
+    /* 5. IoT Smart Parking Car Driving In & Slot Flipping */
     .park-car {
       animation: carParkCycle 6s ease-in-out infinite;
     }
@@ -694,6 +757,22 @@
         <a href="mailto:vishalsgupta.dev@gmail.com" class="btn btn-primary">Get In Touch</a>
         <a href="#projects" class="btn btn-outline">Explore Animated Projects</a>
       </div>
+
+      <!-- GitHub & LinkedIn Link Bar -->
+      <div class="social-bar">
+        <a href="https://github.com/vishal913781" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub Profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.55C20.21 21.4 23.5 17.09 23.5 12 23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/vishal-gupta-tech" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn Profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+          </svg>
+          LinkedIn
+        </a>
+      </div>
     </header>
 
     <!-- Technical Skills -->
@@ -720,8 +799,8 @@
             <span class="tag">Python</span>
             <span class="tag">FastAPI</span>
             <span class="tag">.NET Framework</span>
+            <span class="tag">Selenium</span>
             <span class="tag">REST APIs</span>
-            <span class="tag">Java</span>
           </div>
         </div>
         <div class="skill-card">
@@ -806,7 +885,63 @@
           </div>
         </div>
 
-        <!-- 2. AI Face Recognition & Attendance -->
+        <!-- 2. AI Job Application Automation Bot -->
+        <div class="project-card">
+          <div>
+            <div class="svg-stage" aria-label="Cartoon animation of AI Job Application Automation Bot scoring a job and auto-applying">
+              <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                <!-- Job Listing Card -->
+                <rect x="34" y="34" width="136" height="96" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                <rect x="48" y="48" width="38" height="10" rx="3" fill="#0ea5e9"/>
+                <text x="67" y="56" text-anchor="middle" fill="#0b0f19" font-size="6.5" font-family="Inter, sans-serif" font-weight="700">JOB POST</text>
+                <rect x="48" y="68" width="96" height="6" rx="3" fill="#f1f5f9"/>
+                <rect x="48" y="80" width="76" height="5" rx="2.5" fill="#94a3b8"/>
+                <rect x="48" y="92" width="104" height="5" rx="2.5" fill="#334155"/>
+                <rect x="48" y="106" width="54" height="14" rx="4" fill="#38bdf8"/>
+                <text x="75" y="116" text-anchor="middle" fill="#0b0f19" font-size="7.5" font-family="Inter, sans-serif" font-weight="700">EASY APPLY</text>
+
+                <!-- Scanning Beam -->
+                <g class="auto-scan-line">
+                  <line x1="38" y1="42" x2="166" y2="42" stroke="#38bdf8" stroke-width="2.5"/>
+                  <rect x="38" y="42" width="128" height="10" fill="rgba(56,189,248,0.2)"/>
+                </g>
+
+                <!-- Connector Arrow -->
+                <line x1="170" y1="74" x2="196" y2="74" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+
+                <!-- Gemini Score Pill -->
+                <g class="score-pop">
+                  <rect x="196" y="42" width="128" height="40" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                  <circle cx="216" cy="62" r="9" fill="rgba(52,211,153,0.18)"/>
+                  <text x="216" y="65" text-anchor="middle" fill="#34d399" font-size="9" font-family="Inter, sans-serif" font-weight="700">AI</text>
+                  <text x="272" y="59" text-anchor="middle" fill="#34d399" font-size="11.5" font-family="Inter, sans-serif" font-weight="700">92% FIT ✓</text>
+                  <text x="272" y="72" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-family="Inter, sans-serif">Gemini Match Score</text>
+                </g>
+
+                <!-- CSV Logger Row -->
+                <g class="csv-log-row">
+                  <rect x="196" y="96" width="128" height="34" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                  <text x="260" y="110" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-family="Inter, sans-serif" font-weight="600">applied_jobs.csv</text>
+                  <text x="260" y="122" text-anchor="middle" fill="#34d399" font-size="8" font-family="Inter, sans-serif" font-weight="600">+1 Row Logged • APPLIED</text>
+                </g>
+
+                <!-- Status Footer -->
+                <rect x="34" y="146" width="290" height="22" rx="6" fill="rgba(15,23,42,0.8)" stroke="#334155" stroke-width="1"/>
+                <text x="179" y="160" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Inter, sans-serif">Selenium + Gemini API • Auto Form Fill</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-title">AI Job Application Automation Bot</div>
+              <div class="project-stack">Python, Selenium, Gemini API, CSV Logging</div>
+              <p>
+                Automated job search bot that scores LinkedIn job descriptions against a resume using the Gemini API,
+                fills multi-step Easy Apply forms with Selenium, and tracks submitted applications in <code>applied_jobs.csv</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. AI Face Recognition & Attendance -->
         <div class="project-card">
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of Face Recognition laser scanning">
@@ -849,7 +984,7 @@
           </div>
         </div>
 
-        <!-- 3. Full-Stack Job Portal Platform -->
+        <!-- 4. Full-Stack Job Portal Platform -->
         <div class="project-card">
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of resume card moving to Hired">
@@ -891,7 +1026,7 @@
           </div>
         </div>
 
-        <!-- 4. IoT Smart Parking System (Car Driving In!) -->
+        <!-- 5. IoT Smart Parking System (Car Driving In!) -->
         <div class="project-card">
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of a car driving into a smart parking slot">
@@ -1080,9 +1215,10 @@
       "Vishal is a Full Stack dot NET and A I Machine Learning Engineer based in Mumbai. " +
       "He is currently pursuing his Master of Computer Applications in A I and Machine Learning at D Y Patil University. " +
       "His featured projects include Aria Aura, a real-time A I voice assistant built with Python and FastAPI; " +
+      "an A I Job Application Automation Bot using Selenium and the Gemini A P I; " +
       "an A I Face Recognition and Attendance System using OpenCV; " +
       "a Full-Stack Job Portal Platform; and an IoT Smart Parking System. " +
-      "Feel free to explore the animated projects or click Get In Touch to connect.";
+      "Feel free to explore the animated projects or connect via GitHub, LinkedIn, or email.";
 
     let isSpeaking = false;
 
