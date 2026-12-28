@@ -597,6 +597,60 @@
       color: var(--text-muted);
     }
 
+    /* Floating Voice Narrator Widget */
+    .voice-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(56, 189, 248, 0.2);
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .voice-widget:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .voice-widget.speaking .voice-bars span {
+      animation: miniWave 0.6s ease-in-out infinite alternate;
+    }
+
+    .voice-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .voice-bars span {
+      width: 3px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .voice-bars span:nth-child(2) { height: 10px; animation-delay: 0.15s; }
+    .voice-bars span:nth-child(3) { height: 7px; animation-delay: 0.3s; }
+
+    @keyframes miniWave {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
     footer {
       border-top: 1px solid var(--card-border);
       text-align: center;
@@ -707,38 +761,27 @@
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of AI Voice Assistant speaking">
               <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
-                <!-- Background glow -->
                 <circle cx="135" cy="95" r="56" fill="rgba(56,189,248,0.08)" />
-                <!-- Floating Bot Head -->
                 <g class="bot-float">
-                  <!-- Antenna -->
                   <line x1="135" y1="36" x2="135" y2="52" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
                   <circle cx="135" cy="32" r="5" fill="#34d399"/>
-                  <!-- Ears -->
                   <rect x="85" y="78" width="10" height="24" rx="5" fill="#38bdf8"/>
                   <rect x="175" y="78" width="10" height="24" rx="5" fill="#38bdf8"/>
-                  <!-- Head -->
                   <rect x="93" y="52" width="84" height="72" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-                  <!-- Visor Screen -->
                   <rect x="105" y="68" width="60" height="36" rx="12" fill="#0b0f19"/>
-                  <!-- Eyes -->
                   <circle class="bot-eye" cx="122" cy="84" r="5.5" fill="#38bdf8"/>
                   <circle class="bot-eye" cx="148" cy="84" r="5.5" fill="#38bdf8"/>
-                  <!-- Smile -->
                   <path d="M126 95 Q135 102 144 95" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
-                  <!-- Neck & Shoulders -->
                   <rect x="123" y="124" width="24" height="10" rx="4" fill="#334155"/>
                   <path d="M98 158 C98 136 172 136 172 158 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
                 </g>
 
-                <!-- Speech Bubble -->
                 <g class="speech-bubble">
                   <rect x="200" y="34" width="128" height="44" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
                   <polygon points="200,56 188,62 200,68" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
                   <text id="botSpeech" x="264" y="60" text-anchor="middle" fill="#f1f5f9" font-size="12" font-family="Inter, sans-serif" font-weight="600">Hi! I'm Aria 👋</text>
                 </g>
 
-                <!-- Pulsating Sound Waves -->
                 <g transform="translate(218, 96)">
                   <rect class="wave-bar" x="0" y="20" width="8" height="24" rx="4" fill="#38bdf8"/>
                   <rect class="wave-bar" x="16" y="10" width="8" height="34" rx="4" fill="#34d399"/>
@@ -768,34 +811,27 @@
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of Face Recognition laser scanning">
               <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
-                <!-- Scanner Corner Brackets -->
                 <g stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round">
                   <path d="M122 50 L122 36 L138 36"/>
                   <path d="M222 36 L238 36 L238 50"/>
                   <path d="M122 118 L122 132 L138 132"/>
                   <path d="M222 132 L238 132 L238 118"/>
                 </g>
-                <!-- Cartoon Face Silhouette -->
                 <circle cx="180" cy="70" r="22" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-                <!-- Eyes & Smile -->
                 <circle cx="172" cy="67" r="2.8" fill="#f1f5f9"/>
                 <circle cx="188" cy="67" r="2.8" fill="#f1f5f9"/>
                 <path d="M172 78 Q180 84 188 78" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-                <!-- Shoulders -->
                 <path d="M144 124 C144 96 216 96 216 124 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
 
-                <!-- Moving Laser Beam -->
                 <g class="scan-beam">
                   <line x1="126" y1="42" x2="234" y2="42" stroke="#38bdf8" stroke-width="3"/>
                   <rect x="126" y="42" width="108" height="12" fill="rgba(56,189,248,0.18)"/>
                 </g>
 
-                <!-- Status Pill: SCANNING -->
                 <g class="face-status-scan">
                   <rect x="125" y="144" width="110" height="24" rx="12" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="1"/>
                   <text x="180" y="160" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-family="Inter, sans-serif" font-weight="600">SCANNING...</text>
                 </g>
-                <!-- Status Pill: VERIFIED -->
                 <g class="face-status-ok">
                   <rect x="125" y="144" width="110" height="24" rx="12" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1"/>
                   <text x="180" y="160" text-anchor="middle" fill="#34d399" font-size="10.5" font-family="Inter, sans-serif" font-weight="600">✓ VERIFIED</text>
@@ -818,17 +854,13 @@
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of resume card moving to Hired">
               <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
-                <!-- Left Portal: Candidate -->
                 <rect x="30" y="42" width="102" height="104" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
                 <text x="81" y="62" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif" font-weight="600">CANDIDATES</text>
-                <!-- Right Portal: Employer / Hired -->
                 <rect x="228" y="42" width="102" height="104" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
                 <text x="279" y="62" text-anchor="middle" fill="#34d399" font-size="9.5" font-family="Inter, sans-serif" font-weight="600">HIRED ✓</text>
 
-                <!-- Connector track -->
                 <line x1="132" y1="96" x2="228" y2="96" stroke="#334155" stroke-width="2" stroke-dasharray="5 5"/>
 
-                <!-- Sliding Resume Card -->
                 <g class="resume-slide">
                   <rect x="44" y="72" width="74" height="58" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
                   <circle cx="62" cy="88" r="7" fill="#38bdf8"/>
@@ -838,14 +870,12 @@
                   <rect x="52" y="116" width="40" height="4" rx="2" fill="#34d399"/>
                 </g>
 
-                <!-- Sparkles on Hire -->
                 <g class="sparkle" fill="#34d399">
                   <circle cx="242" cy="72" r="4"/>
                   <circle cx="316" cy="76" r="3.5"/>
                   <circle cx="310" cy="128" r="4"/>
                 </g>
 
-                <!-- Bottom Match Progress Bar -->
                 <rect x="144" y="156" width="72" height="6" rx="3" fill="#1e293b"/>
                 <rect class="match-bar" x="144" y="156" width="10" height="6" rx="3" fill="#38bdf8"/>
               </svg>
@@ -866,47 +896,33 @@
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of a car driving into a smart parking slot">
               <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
-                <!-- Road / Parking Floor -->
                 <rect x="0" y="138" width="360" height="47" fill="#0f172a"/>
                 <line x1="0" y1="138" x2="360" y2="138" stroke="#334155" stroke-width="2"/>
-                <!-- Parking Bay Lines -->
                 <rect x="165" y="138" width="135" height="6" fill="rgba(56,189,248,0.25)"/>
                 <rect x="288" y="114" width="10" height="24" rx="2" fill="#facc15"/>
 
-                <!-- Overhead ESP32 Sensor Pole -->
                 <rect x="200" y="34" width="4" height="14" fill="#64748b"/>
                 <rect x="190" y="34" width="24" height="10" rx="3" fill="#38bdf8"/>
-                <!-- Radar Arcs -->
                 <path class="sensor-arc" d="M188 54 Q202 68 216 54" fill="none" stroke="#38bdf8" stroke-width="2"/>
                 <path class="sensor-arc" d="M182 62 Q202 80 222 62" fill="none" stroke="#38bdf8" stroke-width="1.5" style="animation-delay:0.4s;"/>
 
-                <!-- Digital LED Slot Sign -->
                 <rect x="235" y="22" width="102" height="40" rx="8" fill="#0b0f19" stroke="#334155" stroke-width="2"/>
-                <!-- FREE state -->
                 <g class="slot-free">
                   <circle cx="253" cy="42" r="5" fill="#34d399"/>
                   <text x="292" y="46" text-anchor="middle" fill="#34d399" font-size="12" font-family="Inter, sans-serif" font-weight="700">P1: FREE</text>
                 </g>
-                <!-- FULL state -->
                 <g class="slot-full">
                   <circle cx="253" cy="42" r="5" fill="#f87171"/>
                   <text x="292" y="46" text-anchor="middle" fill="#f87171" font-size="12" font-family="Inter, sans-serif" font-weight="700">P1: FULL</text>
                 </g>
 
-                <!-- Cute Cartoon Car Driving Into Slot -->
                 <g class="park-car">
-                  <!-- Car Roof -->
                   <path d="M196 98 L212 80 L252 80 L264 98 Z" fill="#38bdf8"/>
-                  <!-- Windows -->
                   <path d="M204 97 L215 84 L232 84 L232 97 Z" fill="#0f172a"/>
                   <path d="M236 97 L236 84 L249 84 L257 97 Z" fill="#0f172a"/>
-                  <!-- Car Body -->
                   <rect x="176" y="96" width="104" height="30" rx="10" fill="#0284c7"/>
-                  <!-- Headlight -->
                   <rect x="273" y="103" width="7" height="8" rx="3" fill="#fde047"/>
-                  <!-- Taillight -->
                   <rect x="176" y="103" width="5" height="8" rx="2" fill="#f87171"/>
-                  <!-- Wheels -->
                   <circle cx="202" cy="128" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
                   <circle cx="202" cy="128" r="4" fill="#38bdf8"/>
                   <circle cx="256" cy="128" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
@@ -978,6 +994,14 @@
     </section>
   </div>
 
+  <!-- Floating Voice Narrator Button -->
+  <button class="voice-widget" id="voiceBtn" aria-label="Listen to Vishal's profile">
+    <span class="voice-bars">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="voiceLabel">Listen to Intro</span>
+  </button>
+
   <footer>
     &copy; 2026 Vishal Somnath Gupta. All rights reserved.
   </footer>
@@ -1046,6 +1070,83 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // 6. Floating Voice Narrator (Web Speech API)
+    const voiceBtn = document.getElementById('voiceBtn');
+    const voiceLabel = document.getElementById('voiceLabel');
+
+    const introScript =
+      "Hi, welcome to the portfolio of Vishal Somnath Gupta. " +
+      "Vishal is a Full Stack dot NET and A I Machine Learning Engineer based in Mumbai. " +
+      "He is currently pursuing his Master of Computer Applications in A I and Machine Learning at D Y Patil University. " +
+      "His featured projects include Aria Aura, a real-time A I voice assistant built with Python and FastAPI; " +
+      "an A I Face Recognition and Attendance System using OpenCV; " +
+      "a Full-Stack Job Portal Platform; and an IoT Smart Parking System. " +
+      "Feel free to explore the animated projects or click Get In Touch to connect.";
+
+    let isSpeaking = false;
+
+    function speakProfile() {
+      if (!('speechSynthesis' in window)) {
+        voiceLabel.textContent = "Voice Not Supported";
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(introScript);
+      utterance.rate = 0.98;
+      utterance.pitch = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferred =
+        voices.find(v => /en-IN/i.test(v.lang)) ||
+        voices.find(v => /Google US English|Samantha|Daniel|en-GB|en-US/i.test(v.name)) ||
+        voices.find(v => v.lang.startsWith('en'));
+
+      if (preferred) utterance.voice = preferred;
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        voiceBtn.classList.add('speaking');
+        voiceLabel.textContent = "Stop Voice";
+      };
+
+      utterance.onend = () => {
+        isSpeaking = false;
+        voiceBtn.classList.remove('speaking');
+        voiceLabel.textContent = "Replay Intro";
+      };
+
+      utterance.onerror = () => {
+        isSpeaking = false;
+        voiceBtn.classList.remove('speaking');
+        voiceLabel.textContent = "Listen to Intro";
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    voiceBtn.addEventListener('click', () => {
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        voiceBtn.classList.remove('speaking');
+        voiceLabel.textContent = "Listen to Intro";
+      } else {
+        speakProfile();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        speakProfile();
+      }, 600);
+    });
+
+    window.addEventListener('beforeunload', () => {
+      window.speechSynthesis.cancel();
+    });
   </script>
 
 </body>
