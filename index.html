@@ -6,14 +6,15 @@
   <title>Vishal Somnath Gupta | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f19;
-      --card-bg: rgba(255, 255, 255, 0.03);
+      --bg: #070b14;
+      --card-bg: rgba(15, 23, 42, 0.55);
       --card-border: rgba(255, 255, 255, 0.08);
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.16);
       --green: #34d399;
       --red: #f87171;
       --text-main: #f1f5f9;
@@ -36,52 +37,123 @@
       position: relative;
     }
 
-    /* Subtle animated dot grid background */
-    body::before {
-      content: "";
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green), var(--accent-2));
+      z-index: 1000;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+
+    /* Particle Canvas */
+    #particleCanvas {
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: -2;
+    }
+
+    /* Floating Aurora Orbs */
+    .aurora {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: -3;
+    }
+    .aurora-1 {
+      width: 520px;
+      height: 520px;
+      background: #0284c7;
+      top: -120px;
+      left: -120px;
+      animation: drift1 16s ease-in-out infinite alternate;
+    }
+    .aurora-2 {
+      width: 480px;
+      height: 480px;
+      background: #6366f1;
+      bottom: -100px;
+      right: -120px;
+      animation: drift2 18s ease-in-out infinite alternate;
+    }
+    .aurora-3 {
+      width: 360px;
+      height: 360px;
+      background: #10b981;
+      top: 40%;
+      left: 55%;
+      opacity: 0.12;
+      animation: drift3 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(120px, 80px) scale(1.15); }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-110px, -90px) scale(1.2); }
+    }
+    @keyframes drift3 {
+      0% { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(-90px, 70px) scale(1.15); }
     }
 
     /* Cursor-following radial glow */
     .cursor-glow {
       position: fixed;
-      width: 500px;
-      height: 500px;
+      width: 520px;
+      height: 520px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.10) 0%, transparent 65%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 65%);
       pointer-events: none;
       transform: translate(-50%, -50%);
       z-index: -1;
       transition: opacity 0.3s ease;
     }
 
+    /* Navbar */
     nav {
       position: sticky;
       top: 0;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, 0.78);
       border-bottom: 1px solid var(--card-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 1rem 8%;
       z-index: 100;
+      animation: slideDown 0.7s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     .logo {
-      font-weight: 700;
-      font-size: 1.15rem;
+      font-weight: 800;
+      font-size: 1.2rem;
       letter-spacing: -0.5px;
       color: var(--text-main);
+      position: relative;
     }
 
     .logo span {
-      color: var(--accent);
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 4s ease infinite;
+      background-size: 200% auto;
     }
 
     .nav-links {
@@ -95,15 +167,33 @@
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.9rem;
-      transition: color 0.2s;
+      font-weight: 500;
+      position: relative;
+      padding: 0.2rem 0;
+      transition: color 0.25s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.3s ease;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 3rem 1.5rem;
     }
@@ -111,33 +201,39 @@
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transform: translateY(36px) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     /* Hero Section */
     .hero {
-      padding: 5rem 0 4rem;
+      padding: 5.5rem 0 4.5rem;
       text-align: left;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.9rem;
+      gap: 0.55rem;
+      padding: 0.4rem 1rem;
       border-radius: 9999px;
       background: var(--accent-glow);
       color: var(--accent);
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 1.5rem;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      animation: floatGentle 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
     }
 
     .pulse-dot {
@@ -145,28 +241,38 @@
       height: 8px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: pulseDot 1.8s infinite;
+      box-shadow: 0 0 10px var(--green);
+      animation: pulseDot 1.6s infinite;
     }
 
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.6; }
+      50% { transform: scale(1.6); opacity: 0.55; }
     }
 
     h1 {
-      font-size: 3rem;
-      font-weight: 700;
-      letter-spacing: -1px;
+      font-size: 3.25rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
       margin-bottom: 0.75rem;
-      line-height: 1.15;
+      line-height: 1.12;
+      background: linear-gradient(90deg, #f1f5f9, #38bdf8, #34d399, #818cf8, #f1f5f9);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 7s linear infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
     }
 
     .typing-line {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--accent);
-      font-weight: 500;
-      min-height: 1.8rem;
+      font-weight: 600;
+      min-height: 1.9rem;
       margin-bottom: 1rem;
     }
 
@@ -174,14 +280,14 @@
       font-size: 1.15rem;
       color: var(--text-muted);
       max-width: 680px;
-      margin-bottom: 1.75rem;
+      margin-bottom: 2rem;
     }
 
     .hero-actions {
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
     }
 
     .social-bar {
@@ -195,22 +301,23 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.45rem 0.9rem;
+      padding: 0.5rem 1rem;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--card-border);
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 500;
-      transition: all 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .social-link:hover {
       color: var(--text-main);
       border-color: var(--accent);
       background: var(--accent-glow);
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
     }
 
     .social-link svg {
@@ -220,43 +327,50 @@
     }
 
     .btn {
-      padding: 0.75rem 1.4rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
+      padding: 0.8rem 1.55rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
       text-decoration: none;
-      transition: all 0.2s;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
       display: inline-block;
+      position: relative;
+      overflow: hidden;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #0b0f19;
-      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #070b14;
+      border: none;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+      animation: btnGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes btnGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.65); }
     }
 
     .btn-primary:hover {
-      opacity: 0.92;
-      transform: translateY(-2px);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+      transform: translateY(-3px) scale(1.03);
     }
 
     .btn-outline {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text-main);
       border: 1px solid var(--card-border);
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: var(--text-muted);
-      transform: translateY(-2px);
+      background: rgba(56, 189, 248, 0.08);
+      border-color: var(--accent);
+      transform: translateY(-3px) scale(1.03);
     }
 
     /* Sections */
     section {
-      margin-bottom: 5rem;
+      margin-bottom: 5.5rem;
     }
 
     .section-header {
@@ -264,13 +378,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-bottom: 2.25rem;
       flex-wrap: wrap;
     }
 
     .section-title {
-      font-size: 1.65rem;
-      font-weight: 600;
+      font-size: 1.75rem;
+      font-weight: 700;
       letter-spacing: -0.5px;
       display: flex;
       align-items: center;
@@ -282,7 +396,7 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: var(--card-border);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.5), transparent);
     }
 
     .anim-toggle {
@@ -290,46 +404,82 @@
       border: 1px solid var(--card-border);
       color: var(--text-muted);
       font-size: 0.78rem;
-      padding: 0.4rem 0.85rem;
+      font-weight: 500;
+      padding: 0.45rem 0.95rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.25s;
     }
 
     .anim-toggle:hover {
       border-color: var(--accent);
       color: var(--accent);
+      transform: scale(1.05);
     }
 
     /* Pause animations class */
-    body.paused .svg-stage * {
+    body.paused .svg-stage *,
+    body.paused .aurora,
+    body.paused .badge,
+    body.paused h1,
+    body.paused .btn-primary {
       animation-play-state: paused !important;
+    }
+
+    /* Shimmer Card Effect (used on skills, projects, education) */
+    .shimmer-card {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .shimmer-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(56, 189, 248, 0.12) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      pointer-events: none;
+      transition: left 0.65s ease;
+    }
+
+    .shimmer-card:hover::before {
+      left: 160%;
     }
 
     /* Skills Grid */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 1.3rem;
     }
 
     .skill-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       padding: 1.5rem;
-      border-radius: 14px;
+      border-radius: 16px;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .skill-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.35);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.12);
     }
 
     .skill-card h3 {
       font-size: 1rem;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
       color: var(--accent);
     }
 
@@ -341,15 +491,18 @@
 
     .tag {
       background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.05);
       font-size: 0.76rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 5px;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
       color: var(--text-muted);
-      transition: background 0.2s, color 0.2s;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .skill-card:hover .tag {
-      background: rgba(56, 189, 248, 0.1);
+    .tag:hover {
+      transform: translateY(-2px) scale(1.06);
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.4);
       color: var(--text-main);
     }
 
@@ -357,35 +510,32 @@
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.75rem;
+      gap: 1.85rem;
     }
 
     .project-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      position: relative;
-      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5), 0 0 28px rgba(56, 189, 248, 0.14);
     }
 
     /* Cartoon SVG Stage */
     .svg-stage {
       width: 100%;
-      height: 185px;
-      background: linear-gradient(145deg, #0f172a 0%, #131c31 100%);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
+      height: 188px;
+      background: linear-gradient(145deg, #0b1324 0%, #111b33 100%);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      border-radius: 13px;
       margin-bottom: 1.25rem;
       overflow: hidden;
       display: flex;
@@ -407,7 +557,7 @@
 
     .project-title {
       font-size: 1.18rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 0.35rem;
     }
 
@@ -415,7 +565,7 @@
       font-size: 0.8rem;
       color: var(--accent);
       margin-bottom: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .project-card p {
@@ -433,18 +583,20 @@
 
     .project-links a {
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--accent);
       text-decoration: none;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 0.4rem 0.85rem;
-      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
       transition: all 0.2s;
     }
 
     .project-links a:hover {
       background: var(--accent);
-      color: #0b0f19;
+      color: #070b14;
+      transform: translateY(-2px);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
     }
 
     /* =============================================
@@ -452,72 +604,53 @@
        ============================================= */
 
     /* 1. Aria Aura AI Voice Assistant */
-    .bot-float {
-      animation: botFloat 2.8s ease-in-out infinite;
-    }
+    .bot-float { animation: botFloat 2.6s ease-in-out infinite; }
     @keyframes botFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-7px); }
     }
-    .bot-eye {
-      transform-origin: center;
-      animation: botBlink 4s infinite;
-    }
+    .bot-eye { transform-origin: center; animation: botBlink 4s infinite; }
     @keyframes botBlink {
       0%, 46%, 50%, 100% { transform: scaleY(1); }
       48% { transform: scaleY(0.1); }
     }
-    .wave-bar {
-      transform-origin: bottom;
-      animation: soundWave 0.9s ease-in-out infinite alternate;
-    }
+    .wave-bar { transform-origin: bottom; animation: soundWave 0.85s ease-in-out infinite alternate; }
     .wave-bar:nth-child(2) { animation-delay: 0.15s; }
     .wave-bar:nth-child(3) { animation-delay: 0.3s; }
     .wave-bar:nth-child(4) { animation-delay: 0.1s; }
     .wave-bar:nth-child(5) { animation-delay: 0.25s; }
     @keyframes soundWave {
-      0% { transform: scaleY(0.35); opacity: 0.6; }
-      100% { transform: scaleY(1.15); opacity: 1; }
+      0% { transform: scaleY(0.32); opacity: 0.6; }
+      100% { transform: scaleY(1.2); opacity: 1; }
     }
-    .speech-bubble {
-      animation: bubblePop 3.6s ease-in-out infinite;
-    }
+    .speech-bubble { animation: bubblePop 3.2s ease-in-out infinite; }
     @keyframes bubblePop {
-      0%, 100% { opacity: 0.85; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-3px); }
+      0%, 100% { opacity: 0.88; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-4px); }
     }
 
     /* 2. AI Job Application Automation Bot */
-    .auto-scan-line {
-      animation: autoScan 4.5s ease-in-out infinite;
-    }
+    .auto-scan-line { animation: autoScan 4.5s ease-in-out infinite; }
     @keyframes autoScan {
       0%, 10% { transform: translateY(0px); opacity: 0.9; }
       35% { transform: translateY(62px); opacity: 1; }
       45%, 100% { transform: translateY(62px); opacity: 0; }
     }
-    .score-pop {
-      animation: scorePop 4.5s ease-in-out infinite;
-      transform-origin: 245px 62px;
-    }
+    .score-pop { animation: scorePop 4.5s ease-in-out infinite; transform-origin: 245px 62px; }
     @keyframes scorePop {
-      0%, 30% { opacity: 0; transform: scale(0.75); }
+      0%, 30% { opacity: 0; transform: scale(0.72); }
       42%, 85% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(0.75); }
+      100% { opacity: 0; transform: scale(0.72); }
     }
-    .csv-log-row {
-      animation: logSlide 4.5s ease-in-out infinite;
-    }
+    .csv-log-row { animation: logSlide 4.5s ease-in-out infinite; }
     @keyframes logSlide {
-      0%, 50% { opacity: 0; transform: translateX(-10px); }
+      0%, 50% { opacity: 0; transform: translateX(-12px); }
       62%, 88% { opacity: 1; transform: translateX(0px); }
       100% { opacity: 0; transform: translateX(0px); }
     }
 
     /* 3. Face Recognition Laser Scanner */
-    .scan-beam {
-      animation: laserScan 3.2s ease-in-out infinite;
-    }
+    .scan-beam { animation: laserScan 3s ease-in-out infinite; }
     @keyframes laserScan {
       0% { transform: translateY(0px); opacity: 0.95; }
       45% { transform: translateY(84px); opacity: 1; }
@@ -525,56 +658,31 @@
       95% { transform: translateY(0px); opacity: 1; }
       100% { transform: translateY(0px); opacity: 0.95; }
     }
-    .face-status-scan {
-      animation: toggleScan 3.2s steps(1) infinite;
-    }
-    .face-status-ok {
-      animation: toggleOk 3.2s steps(1) infinite;
-    }
-    @keyframes toggleScan {
-      0% { opacity: 1; }
-      55% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    @keyframes toggleOk {
-      0% { opacity: 0; }
-      55% { opacity: 1; }
-      100% { opacity: 0; }
-    }
+    .face-status-scan { animation: toggleScan 3s steps(1) infinite; }
+    .face-status-ok { animation: toggleOk 3s steps(1) infinite; }
+    @keyframes toggleScan { 0% { opacity: 1; } 55% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes toggleOk { 0% { opacity: 0; } 55% { opacity: 1; } 100% { opacity: 0; } }
 
     /* 4. Job Portal Resume Card Sliding to HIRED */
-    .resume-slide {
-      animation: resumeMove 4s ease-in-out infinite;
-    }
+    .resume-slide { animation: resumeMove 3.8s ease-in-out infinite; }
     @keyframes resumeMove {
       0% { transform: translateX(0px); opacity: 1; }
       45% { transform: translateX(132px); opacity: 1; }
       75% { transform: translateX(132px); opacity: 1; }
-      92% { transform: translateX(142px); opacity: 0; }
+      92% { transform: translateX(144px); opacity: 0; }
       100% { transform: translateX(0px); opacity: 0; }
     }
-    .match-bar {
-      animation: fillBar 4s ease-in-out infinite;
-    }
-    @keyframes fillBar {
-      0% { width: 10px; }
-      45%, 75% { width: 72px; }
-      100% { width: 10px; }
-    }
-    .sparkle {
-      animation: sparklePop 4s ease-in-out infinite;
-      transform-origin: center;
-    }
+    .match-bar { animation: fillBar 3.8s ease-in-out infinite; }
+    @keyframes fillBar { 0% { width: 10px; } 45%, 75% { width: 72px; } 100% { width: 10px; } }
+    .sparkle { animation: sparklePop 3.8s ease-in-out infinite; transform-origin: center; }
     @keyframes sparklePop {
       0%, 40% { opacity: 0; transform: scale(0.4); }
-      55%, 75% { opacity: 1; transform: scale(1.1); }
+      55%, 75% { opacity: 1; transform: scale(1.15); }
       90%, 100% { opacity: 0; transform: scale(0.4); }
     }
 
     /* 5. IoT Smart Parking Car Driving In & Slot Flipping */
-    .park-car {
-      animation: carParkCycle 6s ease-in-out infinite;
-    }
+    .park-car { animation: carParkCycle 5.8s ease-in-out infinite; }
     @keyframes carParkCycle {
       0% { transform: translateX(-140px); }
       28% { transform: translateX(0px); }
@@ -582,32 +690,15 @@
       95% { transform: translateX(-140px); }
       100% { transform: translateX(-140px); }
     }
-    .sensor-arc {
-      animation: radarPulse 1.4s ease-out infinite;
-      transform-origin: 202px 48px;
-    }
+    .sensor-arc { animation: radarPulse 1.3s ease-out infinite; transform-origin: 202px 48px; }
     @keyframes radarPulse {
       0% { opacity: 0.9; transform: scale(0.6); }
-      100% { opacity: 0; transform: scale(1.35); }
+      100% { opacity: 0; transform: scale(1.4); }
     }
-    .slot-free {
-      animation: showFree 6s steps(1) infinite;
-    }
-    .slot-full {
-      animation: showFull 6s steps(1) infinite;
-    }
-    @keyframes showFree {
-      0% { opacity: 1; }
-      26% { opacity: 0; }
-      76% { opacity: 1; }
-      100% { opacity: 1; }
-    }
-    @keyframes showFull {
-      0% { opacity: 0; }
-      26% { opacity: 1; }
-      76% { opacity: 0; }
-      100% { opacity: 0; }
-    }
+    .slot-free { animation: showFree 5.8s steps(1) infinite; }
+    .slot-full { animation: showFull 5.8s steps(1) infinite; }
+    @keyframes showFree { 0% { opacity: 1; } 26% { opacity: 0; } 76% { opacity: 1; } 100% { opacity: 1; } }
+    @keyframes showFull { 0% { opacity: 0; } 26% { opacity: 1; } 76% { opacity: 0; } 100% { opacity: 0; } }
 
     /* Education & Certifications */
     .dual-grid {
@@ -618,25 +709,34 @@
 
     @media (max-width: 768px) {
       .dual-grid { grid-template-columns: 1fr; }
-      h1 { font-size: 2.2rem; }
-      .nav-links { gap: 0.9rem; font-size: 0.82rem; }
+      h1 { font-size: 2.35rem; }
+      .nav-links { gap: 0.85rem; font-size: 0.82rem; }
       nav { padding: 1rem 5%; }
     }
 
     .info-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      transition: border-color 0.25s;
+      border-radius: 16px;
+      padding: 1.65rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
 
     .info-card:hover {
-      border-color: rgba(56, 189, 248, 0.3);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
     .item {
       margin-bottom: 1.25rem;
+      padding-left: 0.85rem;
+      border-left: 2px solid rgba(56, 189, 248, 0.25);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .item:hover {
+      border-left-color: var(--accent);
+      transform: translateX(4px);
     }
 
     .item:last-child {
@@ -660,7 +760,7 @@
       color: var(--text-muted);
     }
 
-    /* Floating Voice Narrator Widget */
+    /* Floating Voice Narrator Widget with Pulse Ring */
     .voice-widget {
       position: fixed;
       bottom: 24px;
@@ -670,33 +770,38 @@
       align-items: center;
       gap: 0.6rem;
       background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 0.65rem 1rem;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      padding: 0.7rem 1.15rem;
       border-radius: 999px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(56, 189, 248, 0.25);
       cursor: pointer;
       color: var(--text-main);
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 0.86rem;
+      font-weight: 600;
       transition: all 0.25s ease;
+      animation: voiceFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes voiceFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
 
     .voice-widget:hover {
-      transform: translateY(-2px);
       border-color: var(--accent);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 28px rgba(56, 189, 248, 0.5);
     }
 
     .voice-widget.speaking .voice-bars span {
-      animation: miniWave 0.6s ease-in-out infinite alternate;
+      animation: miniWave 0.55s ease-in-out infinite alternate;
     }
 
     .voice-bars {
       display: inline-flex;
       align-items: flex-end;
-      gap: 2px;
-      height: 14px;
+      gap: 2.5px;
+      height: 15px;
     }
 
     .voice-bars span {
@@ -706,12 +811,12 @@
       border-radius: 2px;
     }
 
-    .voice-bars span:nth-child(2) { height: 10px; animation-delay: 0.15s; }
+    .voice-bars span:nth-child(2) { height: 11px; animation-delay: 0.15s; }
     .voice-bars span:nth-child(3) { height: 7px; animation-delay: 0.3s; }
 
     @keyframes miniWave {
       0% { height: 4px; }
-      100% { height: 14px; }
+      100% { height: 15px; }
     }
 
     footer {
@@ -724,6 +829,17 @@
   </style>
 </head>
 <body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Background Aurora Orbs -->
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <div class="aurora aurora-3"></div>
+
+  <!-- Interactive Particle Network -->
+  <canvas id="particleCanvas"></canvas>
 
   <!-- Cursor Glow -->
   <div class="cursor-glow" id="cursorGlow"></div>
@@ -781,7 +897,7 @@
         <h2 class="section-title">Technical Expertise</h2>
       </div>
       <div class="skills-grid">
-        <div class="skill-card">
+        <div class="skill-card shimmer-card tilt-card">
           <h3>AI & Vision</h3>
           <div class="tags">
             <span class="tag">Machine Learning</span>
@@ -792,7 +908,7 @@
             <span class="tag">Voice Agents</span>
           </div>
         </div>
-        <div class="skill-card">
+        <div class="skill-card shimmer-card tilt-card">
           <h3>Languages & Backend</h3>
           <div class="tags">
             <span class="tag">C#</span>
@@ -803,7 +919,7 @@
             <span class="tag">REST APIs</span>
           </div>
         </div>
-        <div class="skill-card">
+        <div class="skill-card shimmer-card tilt-card">
           <h3>Frontend</h3>
           <div class="tags">
             <span class="tag">Angular</span>
@@ -813,14 +929,14 @@
             <span class="tag">jQuery</span>
           </div>
         </div>
-        <div class="skill-card">
+        <div class="skill-card shimmer-card tilt-card">
           <h3>Databases & Methods</h3>
           <div class="tags">
             <span class="tag">MySQL</span>
+            <span class="tag">PostgreSQL</span>
             <span class="tag">SQL Server</span>
             <span class="tag">MongoDB</span>
             <span class="tag">Agile / SDLC</span>
-            <span class="tag">Data Analytics</span>
           </div>
         </div>
       </div>
@@ -836,7 +952,7 @@
       <div class="projects-grid">
 
         <!-- 1. Aria Aura – AI Voice Assistant -->
-        <div class="project-card">
+        <div class="project-card shimmer-card tilt-card">
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of AI Voice Assistant speaking">
               <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
@@ -886,11 +1002,10 @@
         </div>
 
         <!-- 2. AI Job Application Automation Bot -->
-        <div class="project-card">
+        <div class="project-card shimmer-card tilt-card">
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of AI Job Application Automation Bot scoring a job and auto-applying">
               <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
-                <!-- Job Listing Card -->
                 <rect x="34" y="34" width="136" height="96" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
                 <rect x="48" y="48" width="38" height="10" rx="3" fill="#0ea5e9"/>
                 <text x="67" y="56" text-anchor="middle" fill="#0b0f19" font-size="6.5" font-family="Inter, sans-serif" font-weight="700">JOB POST</text>
@@ -900,16 +1015,13 @@
                 <rect x="48" y="106" width="54" height="14" rx="4" fill="#38bdf8"/>
                 <text x="75" y="116" text-anchor="middle" fill="#0b0f19" font-size="7.5" font-family="Inter, sans-serif" font-weight="700">EASY APPLY</text>
 
-                <!-- Scanning Beam -->
                 <g class="auto-scan-line">
                   <line x1="38" y1="42" x2="166" y2="42" stroke="#38bdf8" stroke-width="2.5"/>
                   <rect x="38" y="42" width="128" height="10" fill="rgba(56,189,248,0.2)"/>
                 </g>
 
-                <!-- Connector Arrow -->
                 <line x1="170" y1="74" x2="196" y2="74" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
 
-                <!-- Gemini Score Pill -->
                 <g class="score-pop">
                   <rect x="196" y="42" width="128" height="40" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
                   <circle cx="216" cy="62" r="9" fill="rgba(52,211,153,0.18)"/>
@@ -918,14 +1030,12 @@
                   <text x="272" y="72" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-family="Inter, sans-serif">Gemini Match Score</text>
                 </g>
 
-                <!-- CSV Logger Row -->
                 <g class="csv-log-row">
                   <rect x="196" y="96" width="128" height="34" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
                   <text x="260" y="110" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-family="Inter, sans-serif" font-weight="600">applied_jobs.csv</text>
                   <text x="260" y="122" text-anchor="middle" fill="#34d399" font-size="8" font-family="Inter, sans-serif" font-weight="600">+1 Row Logged • APPLIED</text>
                 </g>
 
-                <!-- Status Footer -->
                 <rect x="34" y="146" width="290" height="22" rx="6" fill="rgba(15,23,42,0.8)" stroke="#334155" stroke-width="1"/>
                 <text x="179" y="160" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Inter, sans-serif">Selenium + Gemini API • Auto Form Fill</text>
               </svg>
@@ -942,7 +1052,7 @@
         </div>
 
         <!-- 3. AI Face Recognition & Attendance -->
-        <div class="project-card">
+        <div class="project-card shimmer-card tilt-card">
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of Face Recognition laser scanning">
               <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
@@ -985,7 +1095,7 @@
         </div>
 
         <!-- 4. Full-Stack Job Portal Platform -->
-        <div class="project-card">
+        <div class="project-card shimmer-card tilt-card">
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of resume card moving to Hired">
               <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
@@ -1026,8 +1136,8 @@
           </div>
         </div>
 
-        <!-- 5. IoT Smart Parking System (Car Driving In!) -->
-        <div class="project-card">
+        <!-- 5. IoT Smart Parking System -->
+        <div class="project-card shimmer-card tilt-card">
           <div>
             <div class="svg-stage" aria-label="Cartoon animation of a car driving into a smart parking slot">
               <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
@@ -1085,8 +1195,8 @@
         <h2 class="section-title">Education & Credentials</h2>
       </div>
       <div class="dual-grid">
-        <div class="info-card">
-          <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: var(--text-main);">Education</h3>
+        <div class="info-card shimmer-card">
+          <h3 style="margin-bottom: 1.1rem; font-size: 1.1rem; color: var(--text-main);">Education</h3>
           <div class="item">
             <h4>Master of Computer Applications (MCA) – AI & ML</h4>
             <span>D.Y. Patil University | Aug 2025 – May 2027</span>
@@ -1098,10 +1208,14 @@
           </div>
         </div>
 
-        <div class="info-card">
-          <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: var(--text-main);">Certifications</h3>
+        <div class="info-card shimmer-card">
+          <h3 style="margin-bottom: 1.1rem; font-size: 1.1rem; color: var(--text-main);">Certifications</h3>
           <div class="item">
             <h4>Data Science, Machine Learning & Deep Learning Bootcamp</h4>
+            <span>Udemy</span>
+          </div>
+          <div class="item">
+            <h4>Complete SQL Bootcamp</h4>
             <span>Udemy</span>
           </div>
           <div class="item">
@@ -1117,9 +1231,9 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="reveal" style="text-align: center; margin-bottom: 2rem;">
-      <h2 style="font-size: 2rem; margin-bottom: 0.75rem;">Let's Connect</h2>
-      <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 1.5rem;">
+    <section id="contact" class="reveal" style="text-align: center; margin-bottom: 2.5rem;">
+      <h2 style="font-size: 2.1rem; margin-bottom: 0.75rem;">Let's Connect</h2>
+      <p style="color: var(--text-muted); max-width: 520px; margin: 0 auto 1.65rem;">
         Available for software engineering, full stack .NET, and AI/ML opportunities in Mumbai or remotely.
       </p>
       <div class="hero-actions" style="justify-content: center;">
@@ -1142,14 +1256,110 @@
   </footer>
 
   <script>
-    // 1. Cursor-following glow
-    const glow = document.getElementById('cursorGlow');
-    document.addEventListener('mousemove', (e) => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top = e.clientY + 'px';
+    // 1. Scroll Progress Bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      scrollProgress.style.width = ((scrollTop / docHeight) * 100) + '%';
     });
 
-    // 2. Typing effect for Hero subtitle
+    // 2. Cursor-following glow
+    const glow = document.getElementById('cursorGlow');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      glow.style.left = mouseX + 'px';
+      glow.style.top = mouseY + 'px';
+    });
+
+    // 3. Interactive Particle Network Canvas
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const particleCount = 52;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 0.8
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const paused = document.body.classList.contains('paused');
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (!paused) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.fill();
+
+        // Connect nearby particles
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 115) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 115) * 0.16})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+
+        // Subtle attraction line to mouse
+        const mDist = Math.hypot(p.x - mouseX, p.y - mouseY);
+        if (mDist < 140) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouseX, mouseY);
+          ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - mDist / 140) * 0.25})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // 4. 3D Tilt Hover Effect on Cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -8;
+        const rotateY = ((x / rect.width) - 0.5) * 8;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // 5. Typing effect for Hero subtitle
     const roles = [
       "Full Stack .NET & AI/ML Engineer",
       "Building Real-Time AI Voice Agents",
@@ -1174,11 +1384,11 @@
           roleIdx = (roleIdx + 1) % roles.length;
         }
       }
-      setTimeout(typeLoop, deleting ? 40 : 75);
+      setTimeout(typeLoop, deleting ? 38 : 70);
     }
     typeLoop();
 
-    // 3. Cycle Aria Aura speech bubble text
+    // 6. Cycle Aria Aura speech bubble text
     const phrases = ["Hi! I'm Aria 👋", "Track #ORD103?", "On it! ✓"];
     let pIdx = 0;
     const botSpeech = document.getElementById('botSpeech');
@@ -1188,14 +1398,14 @@
       botSpeech.textContent = phrases[pIdx];
     }, 2400);
 
-    // 4. Play / Pause Cartoon Animations toggle
+    // 7. Play / Pause Animations toggle
     const toggleBtn = document.getElementById('animToggle');
     toggleBtn.addEventListener('click', () => {
       const isPaused = document.body.classList.toggle('paused');
       toggleBtn.textContent = isPaused ? '▶ Play Animations' : '⏸ Pause Animations';
     });
 
-    // 5. Scroll reveal observer
+    // 8. Scroll reveal observer
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1206,7 +1416,7 @@
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // 6. Floating Voice Narrator (Web Speech API)
+    // 9. Floating Voice Narrator (Web Speech API)
     const voiceBtn = document.getElementById('voiceBtn');
     const voiceLabel = document.getElementById('voiceLabel');
 
