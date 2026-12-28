@@ -243,6 +243,26 @@
       margin-bottom: 1.2rem;
     }
 
+    .project-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+
+    .project-links a {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .project-links a:hover {
+      background: var(--accent-glow);
+    }
+
     /* Education & Certifications */
     .dual-grid {
       display: grid;
@@ -320,7 +340,7 @@
         Experienced in Python, C#, Angular, and cloud databases.
       </p>
       <div class="hero-actions">
-        <a href="mailto:vishalguptasom@gmail.com" class="btn btn-primary">Get In Touch</a>
+        <a href="mailto:vishalsgupta.dev@gmail.com" class="btn btn-primary">Get In Touch</a>
         <a href="#projects" class="btn btn-outline">Explore Projects</a>
       </div>
     </header>
@@ -345,10 +365,10 @@
           <div class="tags">
             <span class="tag">C#</span>
             <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
             <span class="tag">.NET Framework</span>
             <span class="tag">REST APIs</span>
             <span class="tag">Java</span>
-            <span class="tag">C++</span>
           </div>
         </div>
         <div class="skill-card">
@@ -378,6 +398,21 @@
     <section id="projects">
       <h2 class="section-title">Selected Projects</h2>
       <div class="projects-grid">
+        <!-- New AI Voice Assistant Project -->
+        <div class="project-card">
+          <div>
+            <div class="project-title">Aria Aura – AI Voice Assistant</div>
+            <div class="project-stack">Python, FastAPI, LLMs, Render, Vercel</div>
+            <p>
+              Real-time conversational AI voice support assistant designed for skincare e-commerce queries and order management. 
+              Built with a FastAPI backend deployed on Render and a responsive frontend hosted on Vercel for low-latency voice interaction.
+            </p>
+          </div>
+          <div class="project-links">
+            <a href="https://aria-aura-backend.onrender.com" target="_blank" rel="noopener noreferrer">Backend API</a>
+          </div>
+        </div>
+
         <div class="project-card">
           <div>
             <div class="project-title">AI Face Recognition & Attendance</div>
@@ -420,8 +455,8 @@
         <div class="info-card">
           <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: var(--text-main);">Education</h3>
           <div class="item">
-            <h4>Master of Computer Applications (MCA)</h4>
-            <span>D.Y. Patil University | In Progress</span>
+            <h4>Master of Computer Applications (MCA) – AI & ML</h4>
+            <span>D.Y. Patil University | Aug 2025 – May 2027</span>
           </div>
           <div class="item">
             <h4>Bachelor of Science in Information Technology (BSc IT)</h4>
@@ -455,7 +490,7 @@
         Available for software engineering, full stack .NET, and computer vision opportunities in Mumbai or remotely.
       </p>
       <div class="hero-actions" style="justify-content: center;">
-        <a href="mailto:vishalguptasom@gmail.com" class="btn btn-primary">vishalsgupta.dev@gmail.com</a>
+        <a href="mailto:vishalsgupta.dev@gmail.com" class="btn btn-primary">vishalsgupta.dev@gmail.com</a>
         <a href="tel:+919137813132" class="btn btn-outline">+91 9137813132</a>
       </div>
     </section>
