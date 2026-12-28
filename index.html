@@ -14,6 +14,8 @@
       --card-border: rgba(255, 255, 255, 0.08);
       --accent: #38bdf8;
       --accent-glow: rgba(56, 189, 248, 0.15);
+      --green: #34d399;
+      --red: #f87171;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
     }
@@ -30,32 +32,63 @@
       color: var(--text-main);
       line-height: 1.6;
       scroll-behavior: smooth;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle animated dot grid background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    /* Cursor-following radial glow */
+    .cursor-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.10) 0%, transparent 65%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      transition: opacity 0.3s ease;
     }
 
     nav {
       position: sticky;
       top: 0;
       backdrop-filter: blur(12px);
-      background: rgba(11, 15, 25, 0.8);
+      background: rgba(11, 15, 25, 0.85);
       border-bottom: 1px solid var(--card-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 10%;
+      padding: 1rem 8%;
       z-index: 100;
     }
 
     .logo {
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       letter-spacing: -0.5px;
       color: var(--text-main);
+    }
+
+    .logo span {
+      color: var(--accent);
     }
 
     .nav-links {
       display: flex;
       gap: 1.5rem;
       list-style: none;
+      align-items: center;
     }
 
     .nav-links a {
@@ -70,39 +103,75 @@
     }
 
     .container {
-      max-width: 1050px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 4rem 1.5rem;
+      padding: 3rem 1.5rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Hero Section */
     .hero {
-      padding: 6rem 0 4rem;
+      padding: 5rem 0 4rem;
       text-align: left;
     }
 
     .badge {
-      display: inline-block;
-      padding: 0.35rem 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
       border-radius: 9999px;
       background: var(--accent-glow);
       color: var(--accent);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 500;
       margin-bottom: 1.5rem;
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
     h1 {
-      font-size: 2.8rem;
+      font-size: 3rem;
       font-weight: 700;
       letter-spacing: -1px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
       line-height: 1.15;
     }
 
+    .typing-line {
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 500;
+      min-height: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
     .subtitle {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: var(--text-muted);
       max-width: 680px;
       margin-bottom: 2rem;
@@ -122,6 +191,7 @@
       text-decoration: none;
       transition: all 0.2s;
       cursor: pointer;
+      display: inline-block;
     }
 
     .btn-primary {
@@ -131,8 +201,9 @@
     }
 
     .btn-primary:hover {
-      opacity: 0.9;
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+      opacity: 0.92;
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
     }
 
     .btn-outline {
@@ -142,8 +213,9 @@
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border-color: var(--text-muted);
+      transform: translateY(-2px);
     }
 
     /* Sections */
@@ -151,14 +223,23 @@
       margin-bottom: 5rem;
     }
 
-    .section-title {
-      font-size: 1.6rem;
-      font-weight: 600;
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
       margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 600;
       letter-spacing: -0.5px;
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      flex: 1;
     }
 
     .section-title::after {
@@ -166,6 +247,27 @@
       flex: 1;
       height: 1px;
       background: var(--card-border);
+    }
+
+    .anim-toggle {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .anim-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Pause animations class */
+    body.paused .svg-stage * {
+      animation-play-state: paused !important;
     }
 
     /* Skills Grid */
@@ -179,7 +281,14 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       padding: 1.5rem;
-      border-radius: 12px;
+      border-radius: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     .skill-card h3 {
@@ -191,50 +300,86 @@
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .tag {
       background: rgba(255, 255, 255, 0.05);
-      font-size: 0.75rem;
-      padding: 0.25rem 0.55rem;
-      border-radius: 4px;
+      font-size: 0.76rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
       color: var(--text-muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .skill-card:hover .tag {
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--text-main);
     }
 
     /* Projects Grid */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
     }
 
     .project-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1.75rem;
+      border-radius: 16px;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
     }
 
     .project-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.3);
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(56, 189, 248, 0.08);
+    }
+
+    /* Cartoon SVG Stage */
+    .svg-stage {
+      width: 100%;
+      height: 185px;
+      background: linear-gradient(145deg, #0f172a 0%, #131c31 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .project-body {
+      padding: 0 0.35rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .project-title {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 600;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.35rem;
     }
 
     .project-stack {
       font-size: 0.8rem;
       color: var(--accent);
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
+      font-weight: 500;
     }
 
     .project-card p {
@@ -247,20 +392,158 @@
       display: flex;
       gap: 0.75rem;
       margin-top: auto;
+      flex-wrap: wrap;
     }
 
     .project-links a {
       font-size: 0.8rem;
+      font-weight: 500;
       color: var(--accent);
       text-decoration: none;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      transition: background 0.2s;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.4rem 0.85rem;
+      border-radius: 7px;
+      transition: all 0.2s;
     }
 
     .project-links a:hover {
-      background: var(--accent-glow);
+      background: var(--accent);
+      color: #0b0f19;
+    }
+
+    /* =============================================
+       CARTOON ANIMATIONS FOR EACH PROJECT
+       ============================================= */
+
+    /* 1. Aria Aura AI Voice Assistant */
+    .bot-float {
+      animation: botFloat 2.8s ease-in-out infinite;
+    }
+    @keyframes botFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .bot-eye {
+      transform-origin: center;
+      animation: botBlink 4s infinite;
+    }
+    @keyframes botBlink {
+      0%, 46%, 50%, 100% { transform: scaleY(1); }
+      48% { transform: scaleY(0.1); }
+    }
+    .wave-bar {
+      transform-origin: bottom;
+      animation: soundWave 0.9s ease-in-out infinite alternate;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.1s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.25s; }
+    @keyframes soundWave {
+      0% { transform: scaleY(0.35); opacity: 0.6; }
+      100% { transform: scaleY(1.15); opacity: 1; }
+    }
+    .speech-bubble {
+      animation: bubblePop 3.6s ease-in-out infinite;
+    }
+    @keyframes bubblePop {
+      0%, 100% { opacity: 0.85; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* 2. Face Recognition Laser Scanner */
+    .scan-beam {
+      animation: laserScan 3.2s ease-in-out infinite;
+    }
+    @keyframes laserScan {
+      0% { transform: translateY(0px); opacity: 0.95; }
+      45% { transform: translateY(84px); opacity: 1; }
+      50% { transform: translateY(84px); opacity: 0.4; }
+      95% { transform: translateY(0px); opacity: 1; }
+      100% { transform: translateY(0px); opacity: 0.95; }
+    }
+    .face-status-scan {
+      animation: toggleScan 3.2s steps(1) infinite;
+    }
+    .face-status-ok {
+      animation: toggleOk 3.2s steps(1) infinite;
+    }
+    @keyframes toggleScan {
+      0% { opacity: 1; }
+      55% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes toggleOk {
+      0% { opacity: 0; }
+      55% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* 3. Job Portal Resume Card Sliding to HIRED */
+    .resume-slide {
+      animation: resumeMove 4s ease-in-out infinite;
+    }
+    @keyframes resumeMove {
+      0% { transform: translateX(0px); opacity: 1; }
+      45% { transform: translateX(132px); opacity: 1; }
+      75% { transform: translateX(132px); opacity: 1; }
+      92% { transform: translateX(142px); opacity: 0; }
+      100% { transform: translateX(0px); opacity: 0; }
+    }
+    .match-bar {
+      animation: fillBar 4s ease-in-out infinite;
+    }
+    @keyframes fillBar {
+      0% { width: 10px; }
+      45%, 75% { width: 72px; }
+      100% { width: 10px; }
+    }
+    .sparkle {
+      animation: sparklePop 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes sparklePop {
+      0%, 40% { opacity: 0; transform: scale(0.4); }
+      55%, 75% { opacity: 1; transform: scale(1.1); }
+      90%, 100% { opacity: 0; transform: scale(0.4); }
+    }
+
+    /* 4. IoT Smart Parking Car Driving In & Slot Flipping */
+    .park-car {
+      animation: carParkCycle 6s ease-in-out infinite;
+    }
+    @keyframes carParkCycle {
+      0% { transform: translateX(-140px); }
+      28% { transform: translateX(0px); }
+      72% { transform: translateX(0px); }
+      95% { transform: translateX(-140px); }
+      100% { transform: translateX(-140px); }
+    }
+    .sensor-arc {
+      animation: radarPulse 1.4s ease-out infinite;
+      transform-origin: 202px 48px;
+    }
+    @keyframes radarPulse {
+      0% { opacity: 0.9; transform: scale(0.6); }
+      100% { opacity: 0; transform: scale(1.35); }
+    }
+    .slot-free {
+      animation: showFree 6s steps(1) infinite;
+    }
+    .slot-full {
+      animation: showFull 6s steps(1) infinite;
+    }
+    @keyframes showFree {
+      0% { opacity: 1; }
+      26% { opacity: 0; }
+      76% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    @keyframes showFull {
+      0% { opacity: 0; }
+      26% { opacity: 1; }
+      76% { opacity: 0; }
+      100% { opacity: 0; }
     }
 
     /* Education & Certifications */
@@ -273,13 +556,20 @@
     @media (max-width: 768px) {
       .dual-grid { grid-template-columns: 1fr; }
       h1 { font-size: 2.2rem; }
+      .nav-links { gap: 0.9rem; font-size: 0.82rem; }
+      nav { padding: 1rem 5%; }
     }
 
     .info-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.5rem;
+      transition: border-color 0.25s;
+    }
+
+    .info-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
     }
 
     .item {
@@ -318,9 +608,12 @@
 </head>
 <body>
 
+  <!-- Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
   <!-- Navigation -->
   <nav>
-    <div class="logo">Vishal Gupta</div>
+    <div class="logo">Vishal<span>.dev</span></div>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -332,22 +625,28 @@
 
   <div class="container">
     <!-- Hero Section -->
-    <header class="hero" id="about">
-      <div class="badge">Full Stack .NET & AI/ML Engineer</div>
+    <header class="hero reveal visible" id="about">
+      <div class="badge">
+        <span class="pulse-dot"></span>
+        Open to AI/ML & Full-Stack Opportunities
+      </div>
       <h1>Vishal Somnath Gupta</h1>
+      <div class="typing-line" id="typingText"></div>
       <p class="subtitle">
-        Bridging high-performance enterprise web systems with Computer Vision and Machine Learning. 
-        Experienced in Python, C#, Angular, and cloud databases.
+        Bridging high-performance enterprise web systems with Computer Vision, Voice Agents, and Machine Learning.
+        Experienced in Python, FastAPI, C#, Angular, and cloud databases.
       </p>
       <div class="hero-actions">
         <a href="mailto:vishalsgupta.dev@gmail.com" class="btn btn-primary">Get In Touch</a>
-        <a href="#projects" class="btn btn-outline">Explore Projects</a>
+        <a href="#projects" class="btn btn-outline">Explore Animated Projects</a>
       </div>
     </header>
 
     <!-- Technical Skills -->
-    <section id="skills">
-      <h2 class="section-title">Technical Expertise</h2>
+    <section id="skills" class="reveal">
+      <div class="section-header">
+        <h2 class="section-title">Technical Expertise</h2>
+      </div>
       <div class="skills-grid">
         <div class="skill-card">
           <h3>AI & Vision</h3>
@@ -357,7 +656,7 @@
             <span class="tag">Deep Learning</span>
             <span class="tag">NLP & LLMs</span>
             <span class="tag">OpenCV</span>
-            <span class="tag">Agent Development</span>
+            <span class="tag">Voice Agents</span>
           </div>
         </div>
         <div class="skill-card">
@@ -395,62 +694,245 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects">
-      <h2 class="section-title">Selected Projects</h2>
+    <section id="projects" class="reveal">
+      <div class="section-header">
+        <h2 class="section-title">Selected Projects</h2>
+        <button class="anim-toggle" id="animToggle">⏸ Pause Animations</button>
+      </div>
+
       <div class="projects-grid">
-        <!-- New AI Voice Assistant Project -->
+
+        <!-- 1. Aria Aura – AI Voice Assistant -->
         <div class="project-card">
           <div>
-            <div class="project-title">Aria Aura – AI Voice Assistant</div>
-            <div class="project-stack">Python, FastAPI, LLMs, Render, Vercel</div>
-            <p>
-              Real-time conversational AI voice support assistant designed for skincare e-commerce queries and order management. 
-              Built with a FastAPI backend deployed on Render and a responsive frontend hosted on Vercel for low-latency voice interaction.
-            </p>
+            <div class="svg-stage" aria-label="Cartoon animation of AI Voice Assistant speaking">
+              <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background glow -->
+                <circle cx="135" cy="95" r="56" fill="rgba(56,189,248,0.08)" />
+                <!-- Floating Bot Head -->
+                <g class="bot-float">
+                  <!-- Antenna -->
+                  <line x1="135" y1="36" x2="135" y2="52" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="135" cy="32" r="5" fill="#34d399"/>
+                  <!-- Ears -->
+                  <rect x="85" y="78" width="10" height="24" rx="5" fill="#38bdf8"/>
+                  <rect x="175" y="78" width="10" height="24" rx="5" fill="#38bdf8"/>
+                  <!-- Head -->
+                  <rect x="93" y="52" width="84" height="72" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+                  <!-- Visor Screen -->
+                  <rect x="105" y="68" width="60" height="36" rx="12" fill="#0b0f19"/>
+                  <!-- Eyes -->
+                  <circle class="bot-eye" cx="122" cy="84" r="5.5" fill="#38bdf8"/>
+                  <circle class="bot-eye" cx="148" cy="84" r="5.5" fill="#38bdf8"/>
+                  <!-- Smile -->
+                  <path d="M126 95 Q135 102 144 95" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Neck & Shoulders -->
+                  <rect x="123" y="124" width="24" height="10" rx="4" fill="#334155"/>
+                  <path d="M98 158 C98 136 172 136 172 158 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                </g>
+
+                <!-- Speech Bubble -->
+                <g class="speech-bubble">
+                  <rect x="200" y="34" width="128" height="44" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                  <polygon points="200,56 188,62 200,68" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                  <text id="botSpeech" x="264" y="60" text-anchor="middle" fill="#f1f5f9" font-size="12" font-family="Inter, sans-serif" font-weight="600">Hi! I'm Aria 👋</text>
+                </g>
+
+                <!-- Pulsating Sound Waves -->
+                <g transform="translate(218, 96)">
+                  <rect class="wave-bar" x="0" y="20" width="8" height="24" rx="4" fill="#38bdf8"/>
+                  <rect class="wave-bar" x="16" y="10" width="8" height="34" rx="4" fill="#34d399"/>
+                  <rect class="wave-bar" x="32" y="2" width="8" height="42" rx="4" fill="#38bdf8"/>
+                  <rect class="wave-bar" x="48" y="12" width="8" height="32" rx="4" fill="#818cf8"/>
+                  <rect class="wave-bar" x="64" y="18" width="8" height="26" rx="4" fill="#38bdf8"/>
+                </g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-title">Aria Aura – AI Voice Assistant</div>
+              <div class="project-stack">Python, FastAPI, LLMs, Render, Vercel</div>
+              <p>
+                Real-time conversational AI voice support assistant for skincare e-commerce queries and order management.
+                Built with a FastAPI backend on Render and a responsive frontend hosted on Vercel.
+              </p>
+            </div>
           </div>
           <div class="project-links">
+            <a href="https://aria-voice-agent-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
             <a href="https://aria-aura-backend.onrender.com" target="_blank" rel="noopener noreferrer">Backend API</a>
           </div>
         </div>
 
+        <!-- 2. AI Face Recognition & Attendance -->
         <div class="project-card">
           <div>
-            <div class="project-title">AI Face Recognition & Attendance</div>
-            <div class="project-stack">Python, OpenCV, MySQL, MongoDB, Botpress</div>
-            <p>
-              Automated facial recognition platform engineered with custom preprocessing and feature extraction pipelines. 
-              Dynamically matches encodings against centralized databases for authentication workflows and incorporates a Botpress AI assistant.
-            </p>
+            <div class="svg-stage" aria-label="Cartoon animation of Face Recognition laser scanning">
+              <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                <!-- Scanner Corner Brackets -->
+                <g stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round">
+                  <path d="M122 50 L122 36 L138 36"/>
+                  <path d="M222 36 L238 36 L238 50"/>
+                  <path d="M122 118 L122 132 L138 132"/>
+                  <path d="M222 132 L238 132 L238 118"/>
+                </g>
+                <!-- Cartoon Face Silhouette -->
+                <circle cx="180" cy="70" r="22" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                <!-- Eyes & Smile -->
+                <circle cx="172" cy="67" r="2.8" fill="#f1f5f9"/>
+                <circle cx="188" cy="67" r="2.8" fill="#f1f5f9"/>
+                <path d="M172 78 Q180 84 188 78" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                <!-- Shoulders -->
+                <path d="M144 124 C144 96 216 96 216 124 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+
+                <!-- Moving Laser Beam -->
+                <g class="scan-beam">
+                  <line x1="126" y1="42" x2="234" y2="42" stroke="#38bdf8" stroke-width="3"/>
+                  <rect x="126" y="42" width="108" height="12" fill="rgba(56,189,248,0.18)"/>
+                </g>
+
+                <!-- Status Pill: SCANNING -->
+                <g class="face-status-scan">
+                  <rect x="125" y="144" width="110" height="24" rx="12" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="1"/>
+                  <text x="180" y="160" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-family="Inter, sans-serif" font-weight="600">SCANNING...</text>
+                </g>
+                <!-- Status Pill: VERIFIED -->
+                <g class="face-status-ok">
+                  <rect x="125" y="144" width="110" height="24" rx="12" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1"/>
+                  <text x="180" y="160" text-anchor="middle" fill="#34d399" font-size="10.5" font-family="Inter, sans-serif" font-weight="600">✓ VERIFIED</text>
+                </g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-title">AI Face Recognition & Attendance</div>
+              <div class="project-stack">Python, OpenCV, MySQL, MongoDB, Botpress</div>
+              <p>
+                Automated facial recognition platform engineered with custom preprocessing and feature extraction pipelines.
+                Matches encodings against centralized databases with a Botpress AI assistant.
+              </p>
+            </div>
           </div>
         </div>
 
+        <!-- 3. Full-Stack Job Portal Platform -->
         <div class="project-card">
           <div>
-            <div class="project-title">Full-Stack Job Portal Platform</div>
-            <div class="project-stack">.NET, Angular, C#, SQL, Bootstrap</div>
-            <p>
-              End-to-end recruitment platform supporting dual portals for job seekers and employers. 
-              Features secure role authentication, optimized SQL relational schemas, and responsive UI components.
-            </p>
+            <div class="svg-stage" aria-label="Cartoon animation of resume card moving to Hired">
+              <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left Portal: Candidate -->
+                <rect x="30" y="42" width="102" height="104" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                <text x="81" y="62" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif" font-weight="600">CANDIDATES</text>
+                <!-- Right Portal: Employer / Hired -->
+                <rect x="228" y="42" width="102" height="104" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+                <text x="279" y="62" text-anchor="middle" fill="#34d399" font-size="9.5" font-family="Inter, sans-serif" font-weight="600">HIRED ✓</text>
+
+                <!-- Connector track -->
+                <line x1="132" y1="96" x2="228" y2="96" stroke="#334155" stroke-width="2" stroke-dasharray="5 5"/>
+
+                <!-- Sliding Resume Card -->
+                <g class="resume-slide">
+                  <rect x="44" y="72" width="74" height="58" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="62" cy="88" r="7" fill="#38bdf8"/>
+                  <rect x="74" y="83" width="34" height="4" rx="2" fill="#f1f5f9"/>
+                  <rect x="74" y="90" width="24" height="3" rx="1.5" fill="#94a3b8"/>
+                  <rect x="52" y="106" width="58" height="4" rx="2" fill="#334155"/>
+                  <rect x="52" y="116" width="40" height="4" rx="2" fill="#34d399"/>
+                </g>
+
+                <!-- Sparkles on Hire -->
+                <g class="sparkle" fill="#34d399">
+                  <circle cx="242" cy="72" r="4"/>
+                  <circle cx="316" cy="76" r="3.5"/>
+                  <circle cx="310" cy="128" r="4"/>
+                </g>
+
+                <!-- Bottom Match Progress Bar -->
+                <rect x="144" y="156" width="72" height="6" rx="3" fill="#1e293b"/>
+                <rect class="match-bar" x="144" y="156" width="10" height="6" rx="3" fill="#38bdf8"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-title">Full-Stack Job Portal Platform</div>
+              <div class="project-stack">.NET, Angular, C#, SQL, Bootstrap</div>
+              <p>
+                End-to-end recruitment platform supporting dual portals for job seekers and employers.
+                Features secure role authentication, optimized SQL relational schemas, and responsive UI components.
+              </p>
+            </div>
           </div>
         </div>
 
+        <!-- 4. IoT Smart Parking System (Car Driving In!) -->
         <div class="project-card">
           <div>
-            <div class="project-title">IoT Smart Parking System</div>
-            <div class="project-stack">Arduino, ESP32, Sensors, Web Dashboard</div>
-            <p>
-              Microcontroller-driven parking detection using ultrasonic and infrared sensors. 
-              Feeds real-time stall utilization metrics to a synchronized web and mobile dashboard to minimize congestion.
-            </p>
+            <div class="svg-stage" aria-label="Cartoon animation of a car driving into a smart parking slot">
+              <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                <!-- Road / Parking Floor -->
+                <rect x="0" y="138" width="360" height="47" fill="#0f172a"/>
+                <line x1="0" y1="138" x2="360" y2="138" stroke="#334155" stroke-width="2"/>
+                <!-- Parking Bay Lines -->
+                <rect x="165" y="138" width="135" height="6" fill="rgba(56,189,248,0.25)"/>
+                <rect x="288" y="114" width="10" height="24" rx="2" fill="#facc15"/>
+
+                <!-- Overhead ESP32 Sensor Pole -->
+                <rect x="200" y="34" width="4" height="14" fill="#64748b"/>
+                <rect x="190" y="34" width="24" height="10" rx="3" fill="#38bdf8"/>
+                <!-- Radar Arcs -->
+                <path class="sensor-arc" d="M188 54 Q202 68 216 54" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                <path class="sensor-arc" d="M182 62 Q202 80 222 62" fill="none" stroke="#38bdf8" stroke-width="1.5" style="animation-delay:0.4s;"/>
+
+                <!-- Digital LED Slot Sign -->
+                <rect x="235" y="22" width="102" height="40" rx="8" fill="#0b0f19" stroke="#334155" stroke-width="2"/>
+                <!-- FREE state -->
+                <g class="slot-free">
+                  <circle cx="253" cy="42" r="5" fill="#34d399"/>
+                  <text x="292" y="46" text-anchor="middle" fill="#34d399" font-size="12" font-family="Inter, sans-serif" font-weight="700">P1: FREE</text>
+                </g>
+                <!-- FULL state -->
+                <g class="slot-full">
+                  <circle cx="253" cy="42" r="5" fill="#f87171"/>
+                  <text x="292" y="46" text-anchor="middle" fill="#f87171" font-size="12" font-family="Inter, sans-serif" font-weight="700">P1: FULL</text>
+                </g>
+
+                <!-- Cute Cartoon Car Driving Into Slot -->
+                <g class="park-car">
+                  <!-- Car Roof -->
+                  <path d="M196 98 L212 80 L252 80 L264 98 Z" fill="#38bdf8"/>
+                  <!-- Windows -->
+                  <path d="M204 97 L215 84 L232 84 L232 97 Z" fill="#0f172a"/>
+                  <path d="M236 97 L236 84 L249 84 L257 97 Z" fill="#0f172a"/>
+                  <!-- Car Body -->
+                  <rect x="176" y="96" width="104" height="30" rx="10" fill="#0284c7"/>
+                  <!-- Headlight -->
+                  <rect x="273" y="103" width="7" height="8" rx="3" fill="#fde047"/>
+                  <!-- Taillight -->
+                  <rect x="176" y="103" width="5" height="8" rx="2" fill="#f87171"/>
+                  <!-- Wheels -->
+                  <circle cx="202" cy="128" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+                  <circle cx="202" cy="128" r="4" fill="#38bdf8"/>
+                  <circle cx="256" cy="128" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+                  <circle cx="256" cy="128" r="4" fill="#38bdf8"/>
+                </g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-title">IoT Smart Parking System</div>
+              <div class="project-stack">Arduino, ESP32, Sensors, Web Dashboard</div>
+              <p>
+                Microcontroller-driven parking detection using ultrasonic and infrared sensors.
+                Feeds real-time stall utilization metrics to a synchronized web and mobile dashboard.
+              </p>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
     <!-- Education & Certifications -->
-    <section id="education">
-      <h2 class="section-title">Education & Credentials</h2>
+    <section id="education" class="reveal">
+      <div class="section-header">
+        <h2 class="section-title">Education & Credentials</h2>
+      </div>
       <div class="dual-grid">
         <div class="info-card">
           <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: var(--text-main);">Education</h3>
@@ -484,10 +966,10 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" style="text-align: center; margin-bottom: 2rem;">
+    <section id="contact" class="reveal" style="text-align: center; margin-bottom: 2rem;">
       <h2 style="font-size: 2rem; margin-bottom: 0.75rem;">Let's Connect</h2>
       <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 1.5rem;">
-        Available for software engineering, full stack .NET, and computer vision opportunities in Mumbai or remotely.
+        Available for software engineering, full stack .NET, and AI/ML opportunities in Mumbai or remotely.
       </p>
       <div class="hero-actions" style="justify-content: center;">
         <a href="mailto:vishalsgupta.dev@gmail.com" class="btn btn-primary">vishalsgupta.dev@gmail.com</a>
@@ -499,6 +981,72 @@
   <footer>
     &copy; 2026 Vishal Somnath Gupta. All rights reserved.
   </footer>
+
+  <script>
+    // 1. Cursor-following glow
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    // 2. Typing effect for Hero subtitle
+    const roles = [
+      "Full Stack .NET & AI/ML Engineer",
+      "Building Real-Time AI Voice Agents",
+      "Computer Vision & OpenCV Developer",
+      "MCA (AI & ML) @ D.Y. Patil University"
+    ];
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    const typingEl = document.getElementById('typingText');
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        typingEl.textContent = current.slice(0, charIdx++) + '|';
+        if (charIdx > current.length) {
+          deleting = true;
+          return setTimeout(typeLoop, 1500);
+        }
+      } else {
+        typingEl.textContent = current.slice(0, charIdx--) + '|';
+        if (charIdx < 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 40 : 75);
+    }
+    typeLoop();
+
+    // 3. Cycle Aria Aura speech bubble text
+    const phrases = ["Hi! I'm Aria 👋", "Track #ORD103?", "On it! ✓"];
+    let pIdx = 0;
+    const botSpeech = document.getElementById('botSpeech');
+    setInterval(() => {
+      if (document.body.classList.contains('paused')) return;
+      pIdx = (pIdx + 1) % phrases.length;
+      botSpeech.textContent = phrases[pIdx];
+    }, 2400);
+
+    // 4. Play / Pause Cartoon Animations toggle
+    const toggleBtn = document.getElementById('animToggle');
+    toggleBtn.addEventListener('click', () => {
+      const isPaused = document.body.classList.toggle('paused');
+      toggleBtn.textContent = isPaused ? '▶ Play Animations' : '⏸ Pause Animations';
+    });
+
+    // 5. Scroll reveal observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 
 </body>
 </html>
